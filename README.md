@@ -124,3 +124,7 @@
 O objetivo deste documento é fornecer uma visão geral das funcionalidades e requisitos necessários para desenvolver uma
 API completa para um catálogo de livros. A implementação seguirá um processo iterativo e incremental, abordando cada
 funcionalidade e requisito em etapas sucessivas. Com isso, garantimos uma construção sólida e escalável do sistema.
+
+### Segurança do exemplo
+
+A aplicação exige `MONGODB_URI` e escuta em `127.0.0.1` por padrão. Use `HOST` explicitamente apenas em rede isolada. Estes endpoints didáticos não têm autenticação/autorização para exposição pública. Não use dados reais no laboratório. A integração automatizada roda em MongoDB descartável, com registros sintéticos.
