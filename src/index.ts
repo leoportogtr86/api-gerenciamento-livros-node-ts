@@ -6,14 +6,12 @@ import livrosRouter from './routes/livros';
 dotenv.config();
 
 const app = express();
-const PORT = process.env.PORT || 3000;
+const PORT = Number(process.env.PORT || 3000);
+const HOST = process.env.HOST || '127.0.0.1';
 const mongodbUri = process.env.MONGODB_URI || '';
 
 app.use(express.json());
 
-mongoose.connect(mongodbUri)
-    .then(() => console.log('Conectado ao MongoDB'))
-    .catch(err => console.error('Erro ao conectar ao MongoDB', err));
 
 app.get("/", (req, res) => {
     res.send("Start");
@@ -21,6 +19,13 @@ app.get("/", (req, res) => {
 
 app.use('/livros', livrosRouter);
 
-app.listen(PORT, () => {
-    console.log("Api online na porta " + PORT);
-})
+async function start() {
+    if (!mongodbUri) throw new Error('MONGODB_URI obrigatória');
+    await mongoose.connect(mongodbUri);
+    app.listen(PORT, HOST, () => console.log('API pronta'));
+}
+
+start().catch(() => {
+    console.error('Falha ao iniciar API: verifique MONGODB_URI e a conexão.');
+    process.exit(1);
+});
